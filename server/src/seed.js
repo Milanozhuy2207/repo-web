@@ -34,9 +34,14 @@ if ((await Promotion.countDocuments()) === 0) {
 }
 await Settings.getMain(); // tạo cấu hình mặc định nếu chưa có
 if ((await MarketplaceItem.countDocuments()) === 0) {
-  // Bỏ id số cũ, MongoDB sẽ tự tạo _id
+  // Bỏ id số cũ, MongoDB sẽ tự tạo _id; giữ nguyên thống kê thực tế từ dữ liệu gốc
   await MarketplaceItem.insertMany(
-    items.map(({ id: _id, ...rest }) => ({ ...rest, views: 0, bookings: 0, revenue: 0 }))
+    items.map(({ id: _id, ...rest }) => ({
+      ...rest,
+      views: Number(rest.views) || 0,
+      bookings: Number(rest.bookings) || 0,
+      revenue: Number(rest.revenue) || 0,
+    }))
   );
   console.log(`Đã nạp ${items.length} kênh`);
 } else {

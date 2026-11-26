@@ -32,7 +32,7 @@ app.use(
   })
 );
 app.use(cors({ origin: CLIENT_ORIGIN ? CLIENT_ORIGIN.split(',') : false }));
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '5mb' }));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 app.use('/api/auth', authRoutes);

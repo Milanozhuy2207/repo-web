@@ -65,7 +65,7 @@ web-booking-mern/
    ```bash
    npm run seed
    ```
-   *(Lệnh này nạp 96 kênh mẫu, 3 gói dịch vụ, 4 bậc chiết khấu, cấu hình mặc định và tạo/cập nhật tài khoản Admin. Nếu muốn xóa sạch dữ liệu kênh/dịch vụ/khuyến mãi để nạp lại từ đầu: `cd server && npm run seed -- --reset`).*
+   *(Lệnh này nạp 99 kênh thực tế đã đồng bộ từ bản backup Firebase `booking-9b08d-default-rtdb-export.json`, 3 gói dịch vụ, 4 bậc chiết khấu, cấu hình mặc định và tạo/cập nhật tài khoản Admin. Nếu muốn xóa sạch dữ liệu kênh/dịch vụ/khuyến mãi để nạp lại từ đầu: `cd server && npm run seed -- --reset`).*
 
 4. **Chạy đồng thời Backend (`:5000`) và Frontend (`:5173`):**
    ```bash
